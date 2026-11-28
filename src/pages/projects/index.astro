@@ -7,6 +7,7 @@ import { projectCategories } from "../../projectCategories"
 const projects = await getCollection("projects")
 
 const sections = Object.entries(projectCategories).map(([category, title]) => ({
+  category,
   title,
   items: projects
     .filter((project) => project.data.category === category)
@@ -23,6 +24,13 @@ const buyLabel = (url: string, price: string) => {
   const { hostname } = new URL(url)
   return Object.entries(buyLabels).find(([host]) => hostname.endsWith(host))?.[1](price)
 }
+
+const filterCss = sections
+  .map(
+    ({ category }) =>
+      `main:has(#filter-${category}:checked) .projects:not([data-category="${category}"]) { display: none; }`,
+  )
+  .join("\n")
 ---
 
 <Base title="Projects">
@@ -35,8 +43,24 @@ const buyLabel = (url: string, price: string) => {
     some are experiments, and a few are just for me.
   </p>
 
-  {sections.map(({ title, items }) => (
-    <section class="projects">
+  <fieldset class="project-filter">
+    <legend>Filter by category</legend>
+    <label>
+      <input type="radio" name="category" checked />
+      All
+    </label>
+    {sections.map(({ category, title }) => (
+      <label>
+        <input type="radio" name="category" id={`filter-${category}`} />
+        {title}
+      </label>
+    ))}
+  </fieldset>
+
+  <style is:inline set:html={filterCss} />
+
+  {sections.map(({ category, title, items }) => (
+    <section class="projects" data-category={category}>
       <h2>{title}</h2>
       <ul>
         {items.map((project) => {
