@@ -200,7 +200,8 @@ nav {
   font-size: 1.25rem;
   font-weight: 900;
   border: 1px solid currentColor;
-  padding: 0.3ch;
+  border-radius: 1rem;
+  padding: 0.3ch 0.45ch;
   user-select: none;
 }
 
