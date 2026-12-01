@@ -4,5 +4,5 @@ blurb: RMG’s dice, moved into REAPER. A script that writes random notes in a k
 icon: ../../assets/images/projects/icons/rearmg.svg
 category: audio
 platforms: ReaScript
-url: https://github.com/starzonmyarmz/rearmg
+url: https://github.com/starzonmyarmz/reascripts/blob/main/docs/rearmg.md
 ---
