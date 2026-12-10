@@ -1,20 +1,58 @@
 ---
+import { getEntry } from "astro:content"
+import { Image } from "astro:assets"
 import Base from "../layouts/Base.astro"
+
+const featured = [
+  { project: await getEntry("projects", "roxel"), tagline: "A voxel editor that doesn’t suck." },
+  {
+    project: await getEntry("projects", "riff-raff"),
+    tagline: "A game about surviving a music career.",
+  },
+  {
+    project: await getEntry("projects", "halfwit"),
+    tagline: "A fake bass player for two-piece bands.",
+  },
+  {
+    project: await getEntry("projects", "tendril"),
+    tagline: "Generative art with drag-and-drop blocks.",
+  },
+]
 ---
 
 <Base title="Home">
   <div id="hero">
     <div>
-      <h1>Daniel Marino is dedicated to creating simple, high-quality experiences.</h1>
+      <h1>I’m Daniel Marino. UX Engineer by day, slopgineer by night.</h1>
       <p>
-        He currently works as a UX Engineer at{" "}
-        <a href="https://planningcenter.com">Planning Center</a>. Outside of work, he enjoys
-        spending time with family, woodworking, making{" "}
-        <a href="https://brandunino.com">video games</a>, hand-lettering{" "}
-        <a href="https://states.iamdanielmarino.com">US state mottos</a>,{" "}
-        <a href="https://soundcloud.com/starzonmyarmz">composing music</a>, and experimenting with{" "}
-        <a href="https://codepen.io/collection/PoJoxa">generative art</a>.
+        My day job is at <a href="https://planningcenter.com">Planning Center</a>. The rest of the
+        time I’m probably making a game, an audio plugin, or some app I decided I needed, with
+        Claude doing most of the typing.
       </p>
+      <p>
+        I don’t always understand the code, but I’ve been designing and building software for over
+        25 years, so I can tell when something feels off. I’m picky, and I’ll keep bugging Claude
+        until it’s right.
+      </p>
+      <p>I also like hanging out with my family and ducks, composing music, and woodworking.</p>
+
+      <section class="featured">
+        <h2>Some of the good slop</h2>
+        <ul>
+          {featured.map(({ project, tagline }) => (
+            <li>
+              <Image src={project.data.icon} alt="" width={224} class="project-icon" />
+              <div>
+                <h3>
+                  <a href={project.data.url}>{project.data.title}</a>
+                </h3>
+                <p>{tagline}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <a href="/projects">See all my projects</a>
+      </section>
     </div>
   </div>
 </Base>

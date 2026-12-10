@@ -261,6 +261,44 @@ nav {
   }
 }
 
+.featured {
+  h2 {
+    font-size: 1.5rem;
+    margin-top: var(--space-lg);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-md);
+    list-style: none;
+    margin-block: var(--space-md);
+    padding: 0;
+
+    @media (min-width: 1100px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  li {
+    align-items: center;
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: 4rem 1fr;
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.25;
+    margin-block: 0.25rem 0;
+  }
+}
+
 .project-filter {
   border: 0;
   display: flex;
